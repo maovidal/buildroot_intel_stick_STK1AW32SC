@@ -18,7 +18,8 @@ CCACHE_LIMIT="50G"
 
 # At least on macOS, exposing the full OUTPUT_DIR to the host, seems to impact
 # negatively the speed of the builds and frequent errors building libraries.
-# That's why we just expose images and target
+# That's why we just expose images and graphs. target is not exposed either:
+# why is in the Usage section of docker-buildroot's README.
 DOCKER_RUN="docker run
     --rm
     $TTY_FLAGS
@@ -32,7 +33,6 @@ DOCKER_RUN="docker run
     -v $(pwd)/buildroot:$BUILDROOT_DIR:ro
     -v $(pwd)/externals:$EXTERNAL_TREES_DIR
     -v $(pwd)/images/STK1AW32SC:$OUTPUT_DIR/images
-    -v $(pwd)/target/STK1AW32SC:$OUTPUT_DIR/target
     -v $(pwd)/graphs/STK1AW32SC:$OUTPUT_DIR/graphs
     ${BUILDROOT_IMAGE:-va_buildroot}"
 

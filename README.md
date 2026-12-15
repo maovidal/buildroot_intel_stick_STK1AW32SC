@@ -51,7 +51,8 @@ These are the relevant folders on your host:
 
 - `externals/STK1AW32SC/`: the external tree with configs and related files.
 - `images/STK1AW32SC/`: build outputs.
-- `target/STK1AW32SC/`: unpacked root filesystem for inspection.
+
+The unpacked root filesystem is not on the host: it stays in the container's workspace volume ([why](https://github.com/vidalastudillo/docker-buildroot#usage)).
 
 
 # Usage
